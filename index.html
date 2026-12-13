@@ -871,7 +871,295 @@
             background: var(--glass-hover);
             border-color: var(--glass-border);
             color: var(--text-main);
+        }/* === Красивая анимация во время проигрывания === */
+@keyframes mobluPulseRing {
+    0% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 var(--accent-glow, rgba(29, 185, 84, 0.45));
+    }
+    70% {
+        transform: scale(1.03);
+        box-shadow: 0 0 0 18px rgba(29, 185, 84, 0);
+    }
+    100% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(29, 185, 84, 0);
+    }
+}
+
+@keyframes mobluBarBounce {
+    0%, 100% { height: 25%; }
+    50% { height: 100%; }
+}
+
+.moblu-playing-pulse {
+    animation: mobluPulseRing 2.2s infinite ease-in-out;
+}
+
+.moblu-eq-bars {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 18px;
+    margin-left: 8px;
+    vertical-align: middle;
+}
+
+.moblu-eq-bars span {
+    width: 3px;
+    height: 100%;
+    border-radius: 999px;
+    background: var(--accent, #1db954);
+    animation: mobluBarBounce 0.9s infinite ease-in-out;
+    animation-play-state: paused;
+}
+
+.moblu-eq-bars span:nth-child(2) { animation-delay: 0.15s; animation-duration: 0.75s; }
+.moblu-eq-bars span:nth-child(3) { animation-delay: 0.3s; animation-duration: 1.05s; }
+.moblu-eq-bars span:nth-child(4) { animation-delay: 0.1s; animation-duration: 0.85s; }
+
+body.moblu-is-playing .moblu-eq-bars span {
+    animation-play-state: running;
+}
+
+/* Кнопка лайка */
+.moblu-like-btn {
+    background: var(--glass-bg, rgba(255, 255, 255, 0.08));
+    border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.16));
+    color: var(--text-main, #ffffff);
+    border-radius: 999px;
+    padding: 6px 12px;
+    cursor: pointer;
+    font-size: 15px;
+    line-height: 1;
+    transition: transform 0.18s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.moblu-like-btn:hover {
+    transform: scale(1.06);
+    background: var(--glass-hover, rgba(255, 255, 255, 0.14));
+}
+
+.moblu-like-btn.is-liked {
+    color: #ff4d6d;
+    border-color: rgba(255, 77, 109, 0.6);
+    background: rgba(255, 77, 109, 0.16);
+}
+
+/* Полноэкранный плеер при клике на играющий трек */
+#moblu-fullscreen-player {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 28px 20px;
+    text-align: center;
+    color: var(--text-main, #ffffff);
+    background: var(--bg-gradient, linear-gradient(135deg, #091e12 0%, #122b1d 55%, #050f09 100%));
+    backdrop-filter: blur(24px);
+}
+
+#moblu-fullscreen-player.open {
+    display: flex;
+}
+
+.moblu-fs-close {
+    position: absolute;
+    top: 20px;
+    right: 22px;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.16));
+    background: var(--glass-bg, rgba(255, 255, 255, 0.08));
+    color: var(--text-main, #ffffff);
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.moblu-fs-cover {
+    width: min(260px, 68vw);
+    aspect-ratio: 1 / 1;
+    border-radius: 28px;
+    background: var(--glass-card, rgba(255, 255, 255, 0.08));
+    border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.16));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 64px;
+    margin-bottom: 24px;
+    overflow: hidden;
+}
+
+.moblu-fs-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.moblu-fs-title {
+    font-size: clamp(22px, 5vw, 32px);
+    font-weight: 700;
+    margin: 0 0 6px;
+}
+
+.moblu-fs-artist {
+    font-size: 16px;
+    color: var(--text-sub, rgba(255, 255, 255, 0.7));
+    margin: 0 0 22px;
+}
+
+.moblu-fs-progress-wrap {
+    width: min(440px, 88vw);
+    margin-bottom: 22px;
+}
+
+.moblu-fs-slider {
+    width: 100%;
+    accent-color: var(--accent, #1db954);
+    cursor: pointer;
+}
+
+.moblu-fs-times {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--text-sub, rgba(255, 255, 255, 0.7));
+    margin-top: 4px;
+}
+
+.moblu-fs-controls {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.moblu-fs-play-btn {
+    padding: 12px 26px;
+    border-radius: 999px;
+    border: none;
+    background: var(--accent, #1db954);
+    color: var(--btn-play-text, #000000);
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+}=> {
+        if (e.target === fsOverlay) closeFullscreenPlayer();
+    });
+
+    fsPlay.addEventListener('click', () => {
+        if (!audioEl) return;
+        if (audioEl.paused) {
+            audioEl.play().catch(() => {});
+        } else {
+            audioEl.pause();
         }
+    });
+
+    fsLike.addEventListener('click', () => {
+        const current = getCurrentTrack();
+        if (current) toggleLike(current.id);
+    });
+
+    if (audioEl) {
+        audioEl.addEventListener('timeupdate', () => {
+            if (!Number.isFinite(audioEl.duration) || audioEl.duration <= 0) return;
+            fsSlider.value = (audioEl.currentTime / audioEl.duration) * 100;
+            fsCur.textContent = formatTime(audioEl.currentTime);
+            fsDur.textContent = formatTime(audioEl.duration);
+        });
+
+        fsSlider.addEventListener('input', () => {
+            if (!Number.isFinite(audioEl.duration) || audioEl.duration <= 0) return;
+            audioEl.currentTime = (Number(fsSlider.value) / 100) * audioEl.duration;
+        });
+    }
+
+    function renderLikesAndFullscreen() {
+        const current = getCurrentTrack();
+        const likedNow = isLiked(current.id);
+
+        fsTitle.textContent = current.title || 'Без названия';
+        fsArtist.textContent = current.artist || 'Неизвестный исполнитель';
+        if (current.artwork) {
+            fsCover.innerHTML = `<img src="${current.artwork}" alt="">`;
+        } else {
+            fsCover.innerHTML = '🎵';
+        }
+
+        fsLike.classList.toggle('is-liked', likedNow);
+        fsLike.innerHTML = likedNow ? '♥ Лайкнуто' : '♡ Лайк';
+
+        const isPlayingNow = audioEl && !audioEl.paused;
+        fsPlay.textContent = isPlayingNow ? 'Пауза' : 'Играть';
+        fsCover.classList.toggle('moblu-playing-pulse', Boolean(isPlayingNow));
+        document.body.classList.toggle('moblu-is-playing', Boolean(isPlayingNow));
+
+        // Добавляем кнопки лайка и эквалайзера к элементам треков в списке, если их ещё нет
+        document.querySelectorAll('[data-track-id], .track-item, .track, .song-card, .song').forEach((el, idx) => {
+            if (el.closest('#moblu-fullscreen-player')) return;
+            const trackId = el.getAttribute('data-track-id') || (trackList[idx] && trackList[idx].id);
+            if (!trackId) return;
+
+            let btn = el.querySelector('.moblu-like-btn');
+            if (!btn) {
+                btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'moblu-like-btn';
+                btn.addEventListener('click', (ev) => {
+                    ev.stopPropagation();
+                    toggleLike(trackId);
+                });
+                el.appendChild(btn);
+            }
+            const itemLiked = isLiked(trackId);
+            btn.classList.toggle('is-liked', itemLiked);
+            btn.textContent = itemLiked ? '♥' : '♡';
+
+            // Если это текущий играющий трек — вешаем открытие на весь экран при повторном клике
+            if (trackId === current.id && !el.dataset.mobluFsBound) {
+                el.dataset.mobluFsBound = '1';
+                el.addEventListener('click', () => {
+                    if (getCurrentTrackId() === trackId) {
+                        openFullscreenPlayer();
+                    }
+                });
+            }
+        });
+    }
+
+    // Клики по нижнему/текущему плееру открывают полноэкранный режим
+    document.addEventListener('click', (e) => {
+        if (e.target.closest('.moblu-like-btn') || e.target.closest('#moblu-fullscreen-player') || e.target.closest('button')) {
+            return;
+        }
+        const playerBar = e.target.closest('.player, .now-playing, .mini-player, [class*="player"]');
+        if (playerBar) {
+            openFullscreenPlayer();
+        }
+    });
+
+    if (audioEl) {
+        audioEl.addEventListener('play', renderLikesAndFullscreen);
+        audioEl.addEventListener('pause', renderLikesAndFullscreen);
+        audioEl.addEventListener('loadedmetadata', renderLikesAndFullscreen);
+    }
+
+    const observer = new MutationObserver(() => {
+        renderLikesAndFullscreen();
+    });
+    observer.observe(document.body, { childList: true, subtree: true });
+
+    renderLikesAndFullscreen();
+})();
     </style>
 </head>
 <body>
