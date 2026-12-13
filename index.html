@@ -10,8 +10,9 @@
             --glass-bg: rgba(255, 255, 255, 0.08);
             --glass-card: rgba(255, 255, 255, 0.06);
             --glass-border: rgba(255, 255, 255, 0.16);
-            --glass-hover: rgba(255, 255, 255, 0.15);
+            --glass-hover: rgba(255, 255, 255, 0.14);
             --accent: #1db954;
+            --accent-soft: rgba(29, 185, 84, 0.2);
             --accent-glow: rgba(29, 185, 84, 0.42);
             --text-main: #ffffff;
             --text-sub: rgba(255, 255, 255, 0.65);
@@ -22,6 +23,7 @@
         [data-theme="purple"] {
             --bg-gradient: linear-gradient(135deg, #1b0a2e 0%, #311254 55%, #0e041a 100%);
             --accent: #a855f7;
+            --accent-soft: rgba(168, 85, 247, 0.22);
             --accent-glow: rgba(168, 85, 247, 0.42);
             --btn-play-text: #ffffff;
             --nav-bg: rgba(20, 9, 34, 0.75);
@@ -30,6 +32,7 @@
         [data-theme="pink"] {
             --bg-gradient: linear-gradient(135deg, #2e0a1d 0%, #521334 55%, #17040e 100%);
             --accent: #f472b6;
+            --accent-soft: rgba(244, 114, 182, 0.22);
             --accent-glow: rgba(244, 114, 182, 0.42);
             --btn-play-text: #000000;
             --nav-bg: rgba(34, 10, 22, 0.75);
@@ -38,6 +41,7 @@
         [data-theme="red"] {
             --bg-gradient: linear-gradient(135deg, #2b0808 0%, #4d1010 55%, #140303 100%);
             --accent: #ef4444;
+            --accent-soft: rgba(239, 68, 68, 0.22);
             --accent-glow: rgba(239, 68, 68, 0.42);
             --btn-play-text: #ffffff;
             --nav-bg: rgba(30, 8, 8, 0.75);
@@ -46,6 +50,7 @@
         [data-theme="burgundy"] {
             --bg-gradient: linear-gradient(135deg, #1f050b 0%, #3d0c18 55%, #120206 100%);
             --accent: #9f1239;
+            --accent-soft: rgba(159, 18, 57, 0.25);
             --accent-glow: rgba(159, 18, 57, 0.5);
             --btn-play-text: #ffffff;
             --nav-bg: rgba(24, 5, 10, 0.78);
@@ -54,6 +59,7 @@
         [data-theme="blue"] {
             --bg-gradient: linear-gradient(135deg, #07192e 0%, #0e3159 55%, #030b14 100%);
             --accent: #38bdf8;
+            --accent-soft: rgba(56, 189, 248, 0.22);
             --accent-glow: rgba(56, 189, 248, 0.42);
             --btn-play-text: #000000;
             --nav-bg: rgba(7, 20, 36, 0.75);
@@ -65,6 +71,7 @@
             --glass-card: rgba(255, 255, 255, 0.04);
             --glass-border: rgba(255, 255, 255, 0.12);
             --accent: #e5e5e5;
+            --accent-soft: rgba(255, 255, 255, 0.14);
             --accent-glow: rgba(255, 255, 255, 0.22);
             --btn-play-text: #000000;
             --nav-bg: rgba(10, 10, 10, 0.8);
@@ -72,11 +79,12 @@
 
         [data-theme="white"] {
             --bg-gradient: linear-gradient(135deg, #e2e8f0 0%, #f8fafc 55%, #cbd5e1 100%);
-            --glass-bg: rgba(255, 255, 255, 0.6);
+            --glass-bg: rgba(255, 255, 255, 0.62);
             --glass-card: rgba(255, 255, 255, 0.48);
             --glass-border: rgba(255, 255, 255, 0.88);
             --glass-hover: rgba(255, 255, 255, 0.82);
             --accent: #0f172a;
+            --accent-soft: rgba(15, 23, 42, 0.12);
             --accent-glow: rgba(15, 23, 42, 0.18);
             --text-main: #0f172a;
             --text-sub: rgba(15, 23, 42, 0.62);
@@ -110,7 +118,7 @@
         .ambient-orb {
             position: fixed;
             border-radius: 50%;
-            filter: blur(90px);
+            filter: blur(95px);
             z-index: 0;
             pointer-events: none;
             background: var(--accent);
@@ -121,7 +129,6 @@
         .orb-1 { width: 340px; height: 340px; top: 5%; left: 10%; }
         .orb-2 { width: 280px; height: 280px; bottom: 5%; right: 10%; }
 
-        /* Базовый мобильный контейнер */
         .app-shell {
             position: relative;
             z-index: 1;
@@ -131,8 +138,8 @@
             max-height: 840px;
             min-height: 600px;
             background: var(--glass-bg);
-            backdrop-filter: blur(26px);
-            -webkit-backdrop-filter: blur(26px);
+            backdrop-filter: blur(28px);
+            -webkit-backdrop-filter: blur(28px);
             border: 1px solid var(--glass-border);
             border-radius: 28px;
             display: flex;
@@ -155,16 +162,13 @@
             overflow: hidden;
         }
 
-        /* Десктопный / ноутбучный формат */
         @media (min-width: 860px) {
-            body {
-                padding: 24px;
-            }
+            body { padding: 24px; }
 
             .app-shell {
-                max-width: 1080px;
-                height: 84vh;
-                max-height: 820px;
+                max-width: 1100px;
+                height: 85vh;
+                max-height: 840px;
                 min-height: 620px;
                 flex-direction: row;
                 border-radius: 32px;
@@ -178,30 +182,13 @@
                 justify-content: space-between;
             }
 
-            .main-panel {
-                flex: 1;
-                min-width: 0;
-            }
-
-            .content-area {
-                padding: 24px 28px;
-            }
-
-            .mixes-grid {
-                grid-template-columns: repeat(4, 1fr);
-            }
-
-            .mini-player {
-                border-top: 1px solid var(--glass-border);
-                padding: 14px 18px;
-            }
-
-            .bottom-nav {
-                padding: 12px 14px;
-            }
+            .main-panel { flex: 1; min-width: 0; }
+            .content-area { padding: 24px 28px; }
+            .mixes-grid { grid-template-columns: repeat(4, 1fr); }
+            .mini-player { padding: 14px 18px; }
+            .bottom-nav { padding: 12px 14px; }
         }
 
-        /* Шапка */
         .top-bar {
             padding: 15px 18px 12px;
             display: flex;
@@ -223,12 +210,12 @@
             width: 34px;
             height: 34px;
             border-radius: 10px;
-            background: #141414;
-            border: 1px solid rgba(255,255,255,0.2);
+            background: rgba(18, 18, 18, 0.72);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
             flex-shrink: 0;
         }
 
@@ -240,7 +227,6 @@
             height: 36px;
             border-radius: 50%;
             cursor: pointer;
-            font-size: 17px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -252,7 +238,6 @@
             transform: rotate(35deg);
         }
 
-        /* Панель настроек темы */
         .settings-panel {
             max-height: 0;
             opacity: 0;
@@ -300,7 +285,6 @@
             box-shadow: 0 0 12px var(--accent-glow);
         }
 
-        /* Основной скроллируемый контент */
         .content-area {
             flex: 1;
             overflow-y: auto;
@@ -314,11 +298,7 @@
             border-radius: 4px;
         }
 
-        .view {
-            display: none;
-            animation: fadeIn 0.28s ease;
-        }
-
+        .view { display: none; animation: fadeIn 0.28s ease; }
         .view.active { display: block; }
 
         @keyframes fadeIn {
@@ -327,7 +307,7 @@
         }
 
         .section-title {
-            font-size: 18px;
+            font-size: 17px;
             font-weight: 700;
             margin-bottom: 12px;
             display: flex;
@@ -344,9 +324,38 @@
             line-height: 1.4;
         }
 
-        /* Главная: "На звуке" */
+        .search-bar-wrap {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+
+        .search-input-box {
+            flex: 1;
+            min-width: 190px;
+            background: var(--glass-card);
+            border: 1px solid var(--glass-border);
+            border-radius: 14px;
+            padding: 9px 13px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .search-input {
+            width: 100%;
+            background: transparent;
+            border: none;
+            color: var(--text-main);
+            font-size: 13px;
+            outline: none;
+        }
+
+        .search-input::placeholder { color: var(--text-sub); }
+
         .wave-hero {
-            background: linear-gradient(135deg, var(--glass-hover), var(--glass-card));
+            background: linear-gradient(135deg, var(--accent-soft), var(--glass-card));
             border: 1px solid var(--glass-border);
             border-radius: 22px;
             padding: 18px;
@@ -409,19 +418,39 @@
 
         .mix-card.active-mix {
             border-color: var(--accent);
+            background: linear-gradient(160deg, var(--accent-soft), var(--glass-card));
             box-shadow: 0 0 16px var(--accent-glow);
         }
 
-        .mix-emoji { font-size: 22px; margin-bottom: 6px; }
+        .glass-ring {
+            width: 34px;
+            height: 34px;
+            border-radius: 11px;
+            background: var(--accent-soft);
+            border: 1px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+
+        .glass-ring::after {
+            content: '';
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 10px var(--accent-glow);
+        }
+
         .mix-name { font-size: 14px; font-weight: 700; margin-bottom: 3px; }
         .mix-desc { font-size: 11px; color: var(--text-sub); }
 
-        /* Списки треков */
         .track-list {
             display: flex;
             flex-direction: column;
             gap: 8px;
-            margin-bottom: 16px;
+            margin-bottom: 18px;
         }
 
         .track-row {
@@ -444,29 +473,53 @@
 
         .track-row.playing-row {
             border-color: var(--accent);
-            background: var(--glass-hover);
+            background: linear-gradient(90deg, var(--accent-soft), var(--glass-card));
         }
 
         .track-main {
             display: flex;
             align-items: center;
-            gap: 11px;
+            gap: 12px;
             min-width: 0;
             flex: 1;
         }
 
         .track-thumb {
-            width: 40px;
-            height: 40px;
-            border-radius: 11px;
-            background: var(--glass-bg);
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--accent-soft), var(--glass-bg));
             border: 1px solid var(--glass-border);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 18px;
             flex-shrink: 0;
+            overflow: hidden;
         }
+
+        .track-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .wave-bars {
+            display: flex;
+            align-items: center;
+            gap: 2.5px;
+            height: 16px;
+        }
+
+        .wave-bars span {
+            width: 2.5px;
+            height: 8px;
+            border-radius: 99px;
+            background: var(--text-main);
+            opacity: 0.75;
+        }
+
+        .wave-bars span:nth-child(2) { height: 15px; background: var(--accent); opacity: 1; }
+        .wave-bars span:nth-child(3) { height: 10px; }
 
         .track-meta { min-width: 0; }
 
@@ -493,24 +546,25 @@
         }
 
         .mini-btn {
-            background: transparent;
-            border: 1px solid transparent;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
             color: var(--text-main);
-            border-radius: 9px;
-            padding: 5px 8px;
-            font-size: 13px;
+            border-radius: 10px;
+            padding: 6px 9px;
+            font-size: 12px;
+            font-weight: 600;
             cursor: pointer;
-            transition: background 0.2s ease, color 0.2s ease;
+            transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
         }
 
-        .mini-btn:hover {
-            background: var(--glass-hover);
-            border-color: var(--glass-border);
+        .mini-btn:hover { background: var(--glass-hover); }
+
+        .mini-btn.liked {
+            border-color: var(--accent);
+            background: var(--accent-soft);
+            color: var(--text-main);
         }
 
-        .mini-btn.liked { color: var(--accent); }
-
-        /* Профиль */
         .profile-card {
             background: var(--glass-card);
             border: 1px solid var(--glass-border);
@@ -527,12 +581,11 @@
             width: 68px;
             height: 68px;
             border-radius: 50%;
-            background: var(--glass-hover);
-            border: 2px solid var(--accent);
+            background: linear-gradient(135deg, var(--accent-soft), var(--glass-bg));
+            border: 1.5px solid var(--accent);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 28px;
             overflow: hidden;
             cursor: pointer;
             flex-shrink: 0;
@@ -542,6 +595,15 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
+        }
+
+        .avatar-placeholder-dot {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: var(--accent);
+            opacity: 0.65;
+            box-shadow: 0 0 14px var(--accent-glow);
         }
 
         .profile-info { flex: 1; min-width: 0; }
@@ -644,6 +706,8 @@
             display: inline-block;
         }
 
+        .secondary-btn:hover { background: var(--glass-hover); }
+
         .artist-chips {
             display: flex;
             flex-wrap: wrap;
@@ -667,8 +731,10 @@
             border: none;
             color: var(--text-sub);
             cursor: pointer;
-            font-size: 13px;
+            font-size: 12px;
         }
+
+        .artist-chip button:hover { color: var(--text-main); }
 
         .playlist-box {
             background: var(--glass-card);
@@ -693,7 +759,6 @@
             padding: 10px 4px;
         }
 
-        /* Мини-плеер */
         .mini-player {
             background: var(--glass-card);
             border-top: 1px solid var(--glass-border);
@@ -744,16 +809,23 @@
         .mini-btns {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
         }
 
         .player-ctrl {
-            background: none;
-            border: none;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
             color: var(--text-main);
-            font-size: 18px;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
             cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
+
+        .player-ctrl:hover { background: var(--glass-hover); }
 
         .player-play {
             width: 38px;
@@ -762,7 +834,6 @@
             background: var(--accent);
             color: var(--btn-play-text);
             border: none;
-            font-size: 15px;
             cursor: pointer;
             display: flex;
             align-items: center;
@@ -770,7 +841,6 @@
             box-shadow: 0 4px 14px var(--accent-glow);
         }
 
-        /* Навигация */
         .bottom-nav {
             background: var(--nav-bg);
             backdrop-filter: blur(20px);
@@ -783,7 +853,7 @@
 
         .nav-item {
             background: transparent;
-            border: none;
+            border: 1px solid transparent;
             color: var(--text-sub);
             border-radius: 14px;
             padding: 8px;
@@ -791,7 +861,7 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 3px;
+            gap: 4px;
             font-size: 12px;
             font-weight: 600;
             transition: all 0.2s ease;
@@ -799,10 +869,9 @@
 
         .nav-item.active {
             background: var(--glass-hover);
-            color: var(--accent);
+            border-color: var(--glass-border);
+            color: var(--text-main);
         }
-
-        .nav-icon { font-size: 18px; }
     </style>
 </head>
 <body>
@@ -811,7 +880,6 @@
 <div class="ambient-orb orb-2"></div>
 
 <div class="app-shell">
-    <!-- Боковая/верхняя панель управления -->
     <div class="sidebar-panel">
         <div>
             <div class="top-bar">
@@ -827,7 +895,12 @@
                     </div>
                     <span>Moblu</span>
                 </div>
-                <button class="icon-btn" id="settings-btn" title="Цвет интерфейса">⚙️</button>
+                <button class="icon-btn" id="settings-btn" title="Цвет интерфейса" aria-label="Цвет интерфейса">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                    </svg>
+                </button>
             </div>
 
             <div class="settings-panel" id="settings-panel">
@@ -856,52 +929,80 @@
                         <div class="mini-artist" id="mini-artist">Moblu • На звуке</div>
                     </div>
                     <div class="mini-btns">
-                        <button class="player-ctrl" id="prev-btn" title="Назад">⏮</button>
-                        <button class="player-play" id="play-btn" title="Играть / Пауза">▶</button>
-                        <button class="player-ctrl" id="next-btn" title="Вперёд">⏭</button>
+                        <button class="player-ctrl" id="prev-btn" title="Назад" aria-label="Назад">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"></path>
+                            </svg>
+                        </button>
+                        <button class="player-play" id="play-btn" title="Играть / Пауза" aria-label="Играть / Пауза">
+                            <svg id="play-icon-svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M8 5v14l11-7z"></path>
+                            </svg>
+                        </button>
+                        <button class="player-ctrl" id="next-btn" title="Вперёд" aria-label="Вперёд">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"></path>
+                            </svg>
+                        </button>
                     </div>
                 </div>
             </div>
 
             <div class="bottom-nav">
                 <button class="nav-item active" data-view="view-wave">
-                    <span class="nav-icon">🌊</span>
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <path d="M2 12h3l2-6 4 12 3-8 2 4h6"></path>
+                    </svg>
                     <span>На звуке</span>
                 </button>
                 <button class="nav-item" data-view="view-profile">
-                    <span class="nav-icon">👤</span>
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
                     <span>Профиль</span>
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- Основная область -->
     <div class="main-panel">
         <div class="content-area">
-            <!-- СТРАНИЦА 1: НА ЗВУКЕ -->
             <div class="view active" id="view-wave">
                 <div class="wave-hero">
                     <div class="wave-hero-text">
                         <h2>На звуке</h2>
-                        <p>Реальные треки в подборках — отмечайте любимые в Избранное и добавляйте в плейлисты.</p>
+                        <p>Треки подгружаются автоматически из открытого каталога — можно сразу слушать, искать и добавлять в избранное.</p>
                     </div>
-                    <button class="wave-launch-btn" id="start-wave-btn">▶ Запустить волну</button>
+                    <button class="wave-launch-btn" id="start-wave-btn">Запустить волну</button>
                 </div>
+
+                <div class="search-bar-wrap">
+                    <div class="search-input-box">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.7; flex-shrink:0;">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <input type="text" class="search-input" id="search-input" placeholder="Поиск по трекам и исполнителям...">
+                    </div>
+                    <button class="secondary-btn" id="catalog-search-btn">Найти в каталоге</button>
+                    <button class="secondary-btn" id="refresh-wave-btn">Обновить поток</button>
+                </div>
+                <div class="section-sub" id="catalog-status" style="display:none;"></div>
 
                 <div class="section-title">Подборки «На звуке»</div>
                 <div class="mixes-grid" id="mixes-grid"></div>
 
                 <div class="section-title">
                     <span>Треки «На звуке»</span>
-                    <button class="secondary-btn" id="open-add-catalog-btn">+ Добавить трек в каталог</button>
+                    <button class="secondary-btn" id="open-add-catalog-btn">+ Добавить свой трек</button>
                 </div>
 
                 <div class="form-box" id="add-catalog-box" style="display:none;">
                     <input type="text" class="glass-input" id="cat-title" placeholder="Название песни">
                     <input type="text" class="glass-input" id="cat-artist" placeholder="Исполнитель">
                     <input type="url" class="glass-input" id="cat-url" placeholder="Прямая ссылка на MP3 / OGG (или выберите файл ниже)">
-                    <label class="secondary-btn" for="cat-file">📁 Выбрать аудиофайл с устройства</label>
+                    <label class="secondary-btn" for="cat-file">Выбрать аудиофайл с устройства</label>
                     <input type="file" id="cat-file" accept="audio/*" style="display:none;">
                     <div class="profile-hint" id="cat-file-label">Файл не выбран</div>
                     <button class="action-btn" id="save-cat-track-btn">Добавить трек</button>
@@ -910,18 +1011,17 @@
                 <div class="track-list" id="wave-tracks"></div>
             </div>
 
-            <!-- СТРАНИЦА 2: ПРОФИЛЬ -->
             <div class="view" id="view-profile">
                 <div class="profile-card">
                     <label class="avatar-box" for="avatar-input" title="Изменить аватар">
-                        <span id="avatar-emoji">🎧</span>
+                        <span class="avatar-placeholder-dot" id="avatar-dot"></span>
                         <img id="avatar-img" alt="Аватар" style="display:none;">
                     </label>
                     <input type="file" id="avatar-input" accept="image/*" style="display:none;">
 
                     <div class="profile-info">
                         <input type="text" class="nick-input" id="nick-input" placeholder="Ваш ник">
-                        <div class="profile-hint">Нажмите на аватар для загрузки фото • Ник сохраняется автоматически</div>
+                        <div class="profile-hint">Нажмите на круглый аватар для фото • Ник сохраняется автоматически</div>
                     </div>
                 </div>
 
@@ -941,7 +1041,7 @@
                     <div class="section-title">Плейлисты</div>
                     <div class="form-box">
                         <input type="text" class="glass-input" id="new-playlist-name" placeholder="Название плейлиста">
-                        <button class="action-btn" id="create-playlist-btn">+ Создать плейлист</button>
+                        <button class="action-btn" id="create-playlist-btn">Создать плейлист</button>
                     </div>
                     <div id="playlists-container"></div>
                 </div>
@@ -952,7 +1052,7 @@
                     <div class="form-box">
                         <input type="text" class="glass-input" id="custom-track-title" placeholder="Название трека">
                         <input type="text" class="glass-input" id="custom-track-artist" placeholder="Исполнитель (по умолчанию — ваш ник)">
-                        <label class="secondary-btn" for="custom-audio-file">🎵 Выбрать аудиофайл (MP3, WAV, OGG)</label>
+                        <label class="secondary-btn" for="custom-audio-file">Выбрать аудиофайл (MP3, WAV, OGG)</label>
                         <input type="file" id="custom-audio-file" accept="audio/*" style="display:none;">
                         <div class="profile-hint" id="selected-file-label">Файл не выбран</div>
                         <button class="action-btn" id="publish-track-btn">Выложить трек</button>
@@ -964,7 +1064,7 @@
                     <div class="section-title">Любимые исполнители</div>
                     <div class="form-box">
                         <input type="text" class="glass-input" id="new-artist-input" placeholder="Имя исполнителя или группы">
-                        <button class="action-btn" id="add-artist-btn">+ Добавить исполнителя</button>
+                        <button class="action-btn" id="add-artist-btn">Добавить исполнителя</button>
                     </div>
                     <div class="artist-chips" id="artists-list"></div>
                 </div>
@@ -976,22 +1076,22 @@
 <audio id="audio"></audio>
 
 <script>
-    const STORAGE_KEY = 'moblu_state_v2';
+    const STORAGE_KEY = 'moblu_state_v4';
 
     const defaultMixes = [
-        { id: 'all', name: 'Вся волна', desc: 'Все доступные треки', emoji: '🌊' },
-        { id: 'chill', name: 'На звуке: Спокойствие', desc: 'Мягкий поток', emoji: '🌙' },
-        { id: 'energy', name: 'На звуке: Драйв', desc: 'Ритмичный поток', emoji: '⚡' },
-        { id: 'night', name: 'На звуке: Ночь', desc: 'Вечерняя атмосфера', emoji: '✨' }
+        { id: 'all', name: 'Вся волна', desc: 'Общий поток треков', query: 'electronic chill' },
+        { id: 'chill', name: 'На звуке: Спокойствие', desc: 'Мягкий ритм и глубина', query: 'ambient lofi' },
+        { id: 'energy', name: 'На звуке: Драйв', desc: 'Бодрый темп и пульс', query: 'synthwave house' },
+        { id: 'night', name: 'На звуке: Ночь', desc: 'Вечерняя атмосфера', query: 'deep night' }
     ];
 
-    const initialTracks = [
+    const fallbackTracks = [
         {
             id: 'sh_1',
             title: 'SoundHelix Song 1',
             artist: 'SoundHelix',
             mix: 'chill',
-            icon: '🌙',
+            artwork: '',
             url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3',
             isUserTrack: false
         },
@@ -1000,7 +1100,7 @@
             title: 'SoundHelix Song 2',
             artist: 'SoundHelix',
             mix: 'energy',
-            icon: '⚡',
+            artwork: '',
             url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3',
             isUserTrack: false
         },
@@ -1009,7 +1109,7 @@
             title: 'SoundHelix Song 3',
             artist: 'SoundHelix',
             mix: 'night',
-            icon: '✨',
+            artwork: '',
             url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3',
             isUserTrack: false
         }
@@ -1020,12 +1120,14 @@
         nickname: 'Слушатель Moblu',
         avatarDataUrl: '',
         activeMix: 'all',
-        tracks: initialTracks,
-        favorites: ['sh_1'],
-        playlists: [{ id: 'pl_1', name: 'Избранный микс', trackIds: ['sh_1'] }],
-        artists: ['SoundHelix'],
+        tracks: fallbackTracks,
+        favorites: [],
+        playlists: [{ id: 'pl_1', name: 'Избранный микс', trackIds: [] }],
+        artists: [],
         currentTrackId: 'sh_1'
     };
+
+    let searchQuery = '';
 
     function saveState() {
         const serializable = {
@@ -1043,7 +1145,7 @@
             state = {
                 ...state,
                 ...parsed,
-                tracks: parsed.tracks && parsed.tracks.length ? parsed.tracks : initialTracks
+                tracks: parsed.tracks && parsed.tracks.length ? parsed.tracks : fallbackTracks
             };
         } catch (e) {
             console.error(e);
@@ -1052,7 +1154,6 @@
 
     loadState();
 
-    // Тема
     const settingsBtn = document.getElementById('settings-btn');
     const settingsPanel = document.getElementById('settings-panel');
     const swatches = document.querySelectorAll('.swatch');
@@ -1070,7 +1171,6 @@
     swatches.forEach(s => s.onclick = () => applyTheme(s.dataset.theme));
     applyTheme(state.theme);
 
-    // Навигация
     const navItems = document.querySelectorAll('.nav-item');
     const views = document.querySelectorAll('.view');
 
@@ -1083,7 +1183,6 @@
         };
     });
 
-    // Вкладки профиля
     const tabBtns = document.querySelectorAll('.tab-btn');
     const subtabs = document.querySelectorAll('.subtab');
 
@@ -1096,9 +1195,9 @@
         };
     });
 
-    // Аудиоплеер
     const audio = document.getElementById('audio');
     const playBtn = document.getElementById('play-btn');
+    const playIconSvg = document.getElementById('play-icon-svg');
     const prevBtn = document.getElementById('prev-btn');
     const nextBtn = document.getElementById('next-btn');
     const miniTitle = document.getElementById('mini-title');
@@ -1107,10 +1206,26 @@
     const miniProgressFill = document.getElementById('mini-progress-fill');
     let isPlaying = false;
 
-    function getActiveQueue() {
-        if (state.activeMix === 'all') return state.tracks;
-        const filtered = state.tracks.filter(t => t.mix === state.activeMix);
-        return filtered.length ? filtered : state.tracks;
+    function updatePlayIcon() {
+        if (isPlaying) {
+            playIconSvg.innerHTML = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"></path>';
+        } else {
+            playIconSvg.innerHTML = '<path d="M8 5v14l11-7z"></path>';
+        }
+    }
+
+    function getFilteredTracks() {
+        let base = state.activeMix === 'all'
+            ? state.tracks
+            : state.tracks.filter(t => t.mix === state.activeMix);
+
+        if (!base.length) base = state.tracks;
+
+        if (!searchQuery) return base;
+        const q = searchQuery.toLowerCase();
+        return state.tracks.filter(t =>
+            t.title.toLowerCase().includes(q) || t.artist.toLowerCase().includes(q)
+        );
     }
 
     function playTrackById(trackId, autoPlay = true) {
@@ -1126,7 +1241,11 @@
         if (autoPlay) {
             audio.play().then(() => {
                 isPlaying = true;
-                playBtn.textContent = '⏸';
+                updatePlayIcon();
+                renderWaveTracks();
+                renderFavorites();
+                renderPlaylists();
+                renderMyTracks();
             }).catch(() => {});
         }
     }
@@ -1139,16 +1258,16 @@
         if (isPlaying) {
             audio.pause();
             isPlaying = false;
-            playBtn.textContent = '▶';
         } else {
             audio.play();
             isPlaying = true;
-            playBtn.textContent = '⏸';
         }
+        updatePlayIcon();
+        renderWaveTracks();
     };
 
     function stepTrack(dir) {
-        const queue = getActiveQueue();
+        const queue = getFilteredTracks();
         if (!queue.length) return;
         const idx = queue.findIndex(t => t.id === state.currentTrackId);
         const nextIdx = idx === -1 ? 0 : (idx + dir + queue.length) % queue.length;
@@ -1170,7 +1289,79 @@
         audio.currentTime = ((e.clientX - rect.left) / rect.width) * audio.duration;
     };
 
-    // Избранное и плейлисты
+    const searchInput = document.getElementById('search-input');
+    const catalogSearchBtn = document.getElementById('catalog-search-btn');
+    const refreshWaveBtn = document.getElementById('refresh-wave-btn');
+    const catalogStatus = document.getElementById('catalog-status');
+
+    searchInput.oninput = (e) => {
+        searchQuery = e.target.value.trim();
+        renderWaveTracks();
+    };
+
+    async function fetchAudiusTracks(query, mixTag = 'chill', limit = 10, silent = false) {
+        if (!silent) {
+            catalogStatus.style.display = 'block';
+            catalogStatus.textContent = `Загружаем треки по запросу «${query}»...`;
+        }
+
+        try {
+            const hostRes = await fetch('https://api.audius.co');
+            const hostData = await hostRes.json();
+            const host = hostData && hostData.data ? hostData.data : 'https://discoveryprovider.audius.co';
+
+            const res = await fetch(`${host}/v1/tracks/search?query=${encodeURIComponent(query)}&app_name=Moblu`);
+            const json = await res.json();
+            const found = Array.isArray(json.data) ? json.data.slice(0, limit) : [];
+
+            let addedCount = 0;
+            found.forEach(item => {
+                const trackId = 'aud_' + item.id;
+                if (!state.tracks.some(t => t.id === trackId)) {
+                    state.tracks.unshift({
+                        id: trackId,
+                        title: item.title || 'Без названия',
+                        artist: (item.user && item.user.name) || 'Audius Artist',
+                        mix: mixTag,
+                        artwork: (item.artwork && (item.artwork['150x150'] || item.artwork['480x480'])) || '',
+                        url: `${host}/v1/tracks/${item.id}/stream?app_name=Moblu`,
+                        isUserTrack: false
+                    });
+                    addedCount++;
+                }
+            });
+
+            if (addedCount > 0) {
+                saveState();
+                renderWaveTracks();
+            }
+
+            if (!silent) {
+                catalogStatus.style.display = 'block';
+                catalogStatus.textContent = addedCount > 0
+                    ? `Добавлено новых треков в поток: ${addedCount}.`
+                    : 'Треки по этому запросу уже загружены в список.';
+            }
+        } catch (err) {
+            if (!silent) {
+                catalogStatus.style.display = 'block';
+                catalogStatus.textContent = 'Не удалось загрузить каталог сейчас — доступны сохранённые треки и загрузка своего аудио.';
+            }
+        }
+    }
+
+    catalogSearchBtn.onclick = () => {
+        const q = searchInput.value.trim() || 'electronic';
+        const mixTarget = state.activeMix === 'all' ? 'chill' : state.activeMix;
+        fetchAudiusTracks(q, mixTarget, 10, false);
+    };
+
+    refreshWaveBtn.onclick = () => {
+        const activeMixObj = defaultMixes.find(m => m.id === state.activeMix) || defaultMixes[0];
+        const mixTarget = state.activeMix === 'all' ? 'chill' : state.activeMix;
+        fetchAudiusTracks(activeMixObj.query, mixTarget, 10, false);
+    };
+
     function toggleFavorite(trackId, e) {
         e.stopPropagation();
         if (state.favorites.includes(trackId)) {
@@ -1201,15 +1392,23 @@
         }
     }
 
+    function renderThumbContent(track) {
+        if (track.artwork) {
+            return `<img src="${escapeHtml(track.artwork)}" alt="">`;
+        }
+        return `<div class="wave-bars"><span></span><span></span><span></span></div>`;
+    }
+
     function createTrackRow(track, options = {}) {
+        const isCurrentPlaying = track.id === state.currentTrackId && isPlaying;
         const row = document.createElement('div');
-        row.className = `track-row ${track.id === state.currentTrackId && isPlaying ? 'playing-row' : ''}`;
+        row.className = `track-row ${isCurrentPlaying ? 'playing-row' : ''}`;
         const isFav = state.favorites.includes(track.id);
 
         const main = document.createElement('div');
         main.className = 'track-main';
         main.innerHTML = `
-            <div class="track-thumb">${track.icon || '🎵'}</div>
+            <div class="track-thumb">${renderThumbContent(track)}</div>
             <div class="track-meta">
                 <div class="track-row-title">${escapeHtml(track.title)}</div>
                 <div class="track-row-artist">${escapeHtml(track.artist)}</div>
@@ -1222,16 +1421,14 @@
 
         const favBtn = document.createElement('button');
         favBtn.className = `mini-btn ${isFav ? 'liked' : ''}`;
-        favBtn.textContent = isFav ? '♥' : '♡';
-        favBtn.title = 'В избранное';
+        favBtn.textContent = isFav ? 'В избранном' : 'Избранное';
         favBtn.onclick = (e) => toggleFavorite(track.id, e);
         actions.appendChild(favBtn);
 
         if (options.showPlaylistBtn !== false) {
             const plBtn = document.createElement('button');
             plBtn.className = 'mini-btn';
-            plBtn.textContent = '+ Пл';
-            plBtn.title = 'Добавить в плейлист';
+            plBtn.textContent = '+ Плейлист';
             plBtn.onclick = (e) => addTrackToPlaylist(track.id, e);
             actions.appendChild(plBtn);
         }
@@ -1239,8 +1436,7 @@
         if (options.onRemove) {
             const delBtn = document.createElement('button');
             delBtn.className = 'mini-btn';
-            delBtn.textContent = '✕';
-            delBtn.title = 'Удалить';
+            delBtn.textContent = 'Убрать';
             delBtn.onclick = (e) => {
                 e.stopPropagation();
                 options.onRemove();
@@ -1253,7 +1449,6 @@
         return row;
     }
 
-    // Добавление реального трека в каталог "На звуке"
     const addCatalogBox = document.getElementById('add-catalog-box');
     const openAddCatalogBtn = document.getElementById('open-add-catalog-btn');
     const catFileInput = document.getElementById('cat-file');
@@ -1299,7 +1494,7 @@
             title,
             artist,
             mix: mixTarget,
-            icon: '💿',
+            artwork: '',
             url: finalUrl,
             isUserTrack: false,
             isBlobOnly: isBlob
@@ -1325,7 +1520,7 @@
             const card = document.createElement('div');
             card.className = `mix-card ${state.activeMix === mix.id ? 'active-mix' : ''}`;
             card.innerHTML = `
-                <div class="mix-emoji">${mix.emoji}</div>
+                <div class="glass-ring"></div>
                 <div class="mix-name">${mix.name}</div>
                 <div class="mix-desc">${mix.desc}</div>
             `;
@@ -1334,32 +1529,34 @@
                 saveState();
                 renderMixes();
                 renderWaveTracks();
+                if (mix.id !== 'all') {
+                    fetchAudiusTracks(mix.query, mix.id, 6, true);
+                }
             };
             grid.appendChild(card);
         });
     }
 
     document.getElementById('start-wave-btn').onclick = () => {
-        const queue = getActiveQueue();
+        const queue = getFilteredTracks();
         if (queue.length) playTrackById(queue[0].id, true);
     };
 
     function renderWaveTracks() {
         const list = document.getElementById('wave-tracks');
         list.innerHTML = '';
-        const queue = getActiveQueue();
+        const queue = getFilteredTracks();
         if (!queue.length) {
-            list.innerHTML = '<div class="empty-note">В этой подборке пока нет треков. Добавьте трек через кнопку выше.</div>';
+            list.innerHTML = '<div class="empty-note">Треки по вашему фильтру не найдены.</div>';
             return;
         }
         queue.forEach(track => list.appendChild(createTrackRow(track)));
     }
 
-    // Ник и аватар
     const nickInput = document.getElementById('nick-input');
     const avatarInput = document.getElementById('avatar-input');
     const avatarImg = document.getElementById('avatar-img');
-    const avatarEmoji = document.getElementById('avatar-emoji');
+    const avatarDot = document.getElementById('avatar-dot');
 
     nickInput.value = state.nickname;
     nickInput.oninput = (e) => {
@@ -1371,10 +1568,10 @@
         if (state.avatarDataUrl) {
             avatarImg.src = state.avatarDataUrl;
             avatarImg.style.display = 'block';
-            avatarEmoji.style.display = 'none';
+            avatarDot.style.display = 'none';
         } else {
             avatarImg.style.display = 'none';
-            avatarEmoji.style.display = 'block';
+            avatarDot.style.display = 'block';
         }
     }
 
@@ -1390,19 +1587,17 @@
         reader.readAsDataURL(file);
     };
 
-    // Избранное
     function renderFavorites() {
         const container = document.getElementById('favorites-list');
         container.innerHTML = '';
         const favTracks = state.tracks.filter(t => state.favorites.includes(t.id));
         if (!favTracks.length) {
-            container.innerHTML = '<div class="empty-note">В избранном пока пусто. Нажмите ♡ у любого трека в «На звуке».</div>';
+            container.innerHTML = '<div class="empty-note">В избранном пока пусто. Нажмите «Избранное» у любого трека в «На звуке».</div>';
             return;
         }
         favTracks.forEach(t => container.appendChild(createTrackRow(t)));
     }
 
-    // Плейлисты
     document.getElementById('create-playlist-btn').onclick = () => {
         const input = document.getElementById('new-playlist-name');
         const name = input.value.trim();
@@ -1431,7 +1626,7 @@
 
             const header = document.createElement('div');
             header.className = 'playlist-header';
-            header.innerHTML = `<span>📁 ${escapeHtml(pl.name)} (${pl.trackIds.length})</span>`;
+            header.innerHTML = `<span>${escapeHtml(pl.name)} (${pl.trackIds.length})</span>`;
 
             const delPl = document.createElement('button');
             delPl.className = 'mini-btn';
@@ -1451,7 +1646,7 @@
             if (!plTracks.length) {
                 const empty = document.createElement('div');
                 empty.className = 'empty-note';
-                empty.textContent = 'Плейлист пуст — нажмите «+ Пл» на нужном треке.';
+                empty.textContent = 'Плейлист пуст — нажмите «+ Плейлист» на нужном треке.';
                 box.appendChild(empty);
             } else {
                 const list = document.createElement('div');
@@ -1472,7 +1667,6 @@
         });
     }
 
-    // Мои треки
     const customAudioInput = document.getElementById('custom-audio-file');
     const selectedFileLabel = document.getElementById('selected-file-label');
     let pendingAudioFile = null;
@@ -1509,7 +1703,7 @@
             title,
             artist,
             mix: 'chill',
-            icon: '🎤',
+            artwork: '',
             url: objectUrl,
             isUserTrack: true,
             isBlobOnly: true
@@ -1549,7 +1743,6 @@
         });
     }
 
-    // Любимые исполнители
     document.getElementById('add-artist-btn').onclick = () => {
         const input = document.getElementById('new-artist-input');
         const name = input.value.trim();
@@ -1572,7 +1765,7 @@
         state.artists.forEach(name => {
             const chip = document.createElement('div');
             chip.className = 'artist-chip';
-            chip.innerHTML = `<span>★ ${escapeHtml(name)}</span>`;
+            chip.innerHTML = `<span>${escapeHtml(name)}</span>`;
             const removeBtn = document.createElement('button');
             removeBtn.textContent = '✕';
             removeBtn.title = 'Убрать';
@@ -1612,6 +1805,7 @@
     }
 
     renderAll();
+    fetchAudiusTracks('electronic chill', 'chill', 8, true);
 </script>
 
 </body>
